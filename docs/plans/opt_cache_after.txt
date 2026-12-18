@@ -1,0 +1,63 @@
+== Physical Plan ==
+* Sort (10)
++- Exchange (9)
+   +- * HashAggregate (8)
+      +- Exchange (7)
+         +- * HashAggregate (6)
+            +- Scan In-memory table narrow_t (1)
+                  +- InMemoryRelation (2)
+                        +- * Project (5)
+                           +- * ColumnarToRow (4)
+                              +- Scan parquet  (3)
+
+
+(1) Scan In-memory table narrow_t
+Output [2]: [facility_type#52, is_fail#70]
+Arguments: [facility_type#52, is_fail#70]
+
+(2) InMemoryRelation
+Arguments: [inspection_id#48, facility_type#52, risk_level#68, results#59, is_fail#70, inspection_year#63, violation_count#72], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@51f10a50,StorageLevel(disk, memory, deserialized, 1 replicas),*(1) Project [inspection_id#48, facility_type#52, risk_level#68, results#59, is_fail#70, inspection_year#63, violation_count#72]
++- *(1) ColumnarToRow
+   +- FileScan parquet [inspection_id#48,facility_type#52,results#59,risk_level#68,is_fail#70,violation_count#72,inspection_year#63] Batched: true, DataFilters: [], Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[file:/home/malak/chicago-food-lakehouse/data/delta/silver_inspect..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<inspection_id:int,facility_type:string,results:string,risk_level:string,is_fail:boolean,vi...
+,Some(narrow_t))
+
+(3) Scan parquet 
+Output [7]: [inspection_id#48, facility_type#52, results#59, risk_level#68, is_fail#70, violation_count#72, inspection_year#63]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/malak/chicago-food-lakehouse/data/delta/silver_inspections]
+ReadSchema: struct<inspection_id:int,facility_type:string,results:string,risk_level:string,is_fail:boolean,violation_count:int>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [7]: [inspection_id#48, facility_type#52, results#59, risk_level#68, is_fail#70, violation_count#72, inspection_year#63]
+
+(5) Project [codegen id : 1]
+Output [7]: [inspection_id#48, facility_type#52, risk_level#68, results#59, is_fail#70, inspection_year#63, violation_count#72]
+Input [7]: [inspection_id#48, facility_type#52, results#59, risk_level#68, is_fail#70, violation_count#72, inspection_year#63]
+
+(6) HashAggregate [codegen id : 1]
+Input [2]: [facility_type#52, is_fail#70]
+Keys [1]: [facility_type#52]
+Functions [2]: [partial_count(1), partial_avg(cast(is_fail#70 as int))]
+Aggregate Attributes [3]: [count#30353L, sum#30354, count#30355L]
+Results [4]: [facility_type#52, count#30356L, sum#30357, count#30358L]
+
+(7) Exchange
+Input [4]: [facility_type#52, count#30356L, sum#30357, count#30358L]
+Arguments: hashpartitioning(facility_type#52, 8), ENSURE_REQUIREMENTS, [plan_id=9303]
+
+(8) HashAggregate [codegen id : 2]
+Input [4]: [facility_type#52, count#30356L, sum#30357, count#30358L]
+Keys [1]: [facility_type#52]
+Functions [2]: [count(1), avg(cast(is_fail#70 as int))]
+Aggregate Attributes [2]: [count(1)#30243L, avg(cast(is_fail#70 as int))#30244]
+Results [3]: [facility_type#52, count(1)#30243L AS n#30241L, round((100.0 * avg(cast(is_fail#70 as int))#30244), 2) AS fr#30242]
+
+(9) Exchange
+Input [3]: [facility_type#52, n#30241L, fr#30242]
+Arguments: rangepartitioning(n#30241L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=9307]
+
+(10) Sort [codegen id : 3]
+Input [3]: [facility_type#52, n#30241L, fr#30242]
+Arguments: [n#30241L DESC NULLS LAST], true, 0
+
+

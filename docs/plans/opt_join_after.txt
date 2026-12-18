@@ -1,0 +1,112 @@
+== Physical Plan ==
+TakeOrderedAndProject (18)
++- * HashAggregate (17)
+   +- Exchange (16)
+      +- * HashAggregate (15)
+         +- * Project (14)
+            +- * BroadcastHashJoin Inner BuildRight (13)
+               :- * Filter (3)
+               :  +- * ColumnarToRow (2)
+               :     +- Scan parquet  (1)
+               +- BroadcastExchange (12)
+                  +- SortAggregate (11)
+                     +- * Sort (10)
+                        +- Exchange (9)
+                           +- SortAggregate (8)
+                              +- * Sort (7)
+                                 +- * Filter (6)
+                                    +- * ColumnarToRow (5)
+                                       +- Scan parquet  (4)
+
+
+(1) Scan parquet 
+Output [1]: [violation_code#30569]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/malak/chicago-food-lakehouse/data/delta/silver_violations]
+PushedFilters: [IsNotNull(violation_code)]
+ReadSchema: struct<violation_code:int>
+
+(2) ColumnarToRow [codegen id : 3]
+Input [1]: [violation_code#30569]
+
+(3) Filter [codegen id : 3]
+Input [1]: [violation_code#30569]
+Condition : isnotnull(violation_code#30569)
+
+(4) Scan parquet 
+Output [2]: [violation_code#33019, violation_desc#33020]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/malak/chicago-food-lakehouse/data/delta/silver_violations]
+PushedFilters: [IsNotNull(violation_code)]
+ReadSchema: struct<violation_code:int,violation_desc:string>
+
+(5) ColumnarToRow [codegen id : 1]
+Input [2]: [violation_code#33019, violation_desc#33020]
+
+(6) Filter [codegen id : 1]
+Input [2]: [violation_code#33019, violation_desc#33020]
+Condition : isnotnull(violation_code#33019)
+
+(7) Sort [codegen id : 1]
+Input [2]: [violation_code#33019, violation_desc#33020]
+Arguments: [violation_code#33019 ASC NULLS FIRST], false, 0
+
+(8) SortAggregate
+Input [2]: [violation_code#33019, violation_desc#33020]
+Keys [1]: [violation_code#33019]
+Functions [1]: [partial_max(violation_desc#33020)]
+Aggregate Attributes [1]: [max#33105]
+Results [2]: [violation_code#33019, max#33106]
+
+(9) Exchange
+Input [2]: [violation_code#33019, max#33106]
+Arguments: hashpartitioning(violation_code#33019, 8), ENSURE_REQUIREMENTS, [plan_id=11127]
+
+(10) Sort [codegen id : 2]
+Input [2]: [violation_code#33019, max#33106]
+Arguments: [violation_code#33019 ASC NULLS FIRST], false, 0
+
+(11) SortAggregate
+Input [2]: [violation_code#33019, max#33106]
+Keys [1]: [violation_code#33019]
+Functions [1]: [max(violation_desc#33020)]
+Aggregate Attributes [1]: [max(violation_desc#33020)#30580]
+Results [2]: [violation_code#33019, max(violation_desc#33020)#30580 AS violation_desc#30579]
+
+(12) BroadcastExchange
+Input [2]: [violation_code#33019, violation_desc#30579]
+Arguments: HashedRelationBroadcastMode(List(cast(input[0, int, true] as bigint)),false), [plan_id=11132]
+
+(13) BroadcastHashJoin [codegen id : 3]
+Left keys [1]: [violation_code#30569]
+Right keys [1]: [violation_code#33019]
+Join type: Inner
+Join condition: None
+
+(14) Project [codegen id : 3]
+Output [2]: [violation_code#33019, violation_desc#30579]
+Input [3]: [violation_code#30569, violation_code#33019, violation_desc#30579]
+
+(15) HashAggregate [codegen id : 3]
+Input [2]: [violation_code#33019, violation_desc#30579]
+Keys [2]: [violation_code#33019, violation_desc#30579]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#33103L]
+Results [3]: [violation_code#33019, violation_desc#30579, count#33104L]
+
+(16) Exchange
+Input [3]: [violation_code#33019, violation_desc#30579, count#33104L]
+Arguments: hashpartitioning(violation_code#33019, violation_desc#30579, 8), ENSURE_REQUIREMENTS, [plan_id=11138]
+
+(17) HashAggregate [codegen id : 4]
+Input [3]: [violation_code#33019, violation_desc#30579, count#33104L]
+Keys [2]: [violation_code#33019, violation_desc#30579]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#33022L]
+Results [3]: [violation_code#33019, violation_desc#30579, count(1)#33022L AS n#33014L]
+
+(18) TakeOrderedAndProject
+Input [3]: [violation_code#33019, violation_desc#30579, n#33014L]
+Arguments: 10, [n#33014L DESC NULLS LAST], [violation_code#33019, violation_desc#30579, n#33014L]
+
+

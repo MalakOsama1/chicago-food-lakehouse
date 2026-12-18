@@ -1,0 +1,47 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- Sort (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Exchange (3)
+            +- HashAggregate (2)
+               +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [1]: [results#12]
+Batched: false
+Location: InMemoryFileIndex [file:/home/malak/chicago-food-lakehouse/data/food_inspections.csv]
+ReadSchema: struct<results:string>
+
+(2) HashAggregate
+Input [1]: [results#12]
+Keys [1]: [results#12]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#133L]
+Results [2]: [results#12, count#134L]
+
+(3) Exchange
+Input [2]: [results#12, count#134L]
+Arguments: hashpartitioning(results#12, 8), ENSURE_REQUIREMENTS, [plan_id=528]
+
+(4) HashAggregate
+Input [2]: [results#12, count#134L]
+Keys [1]: [results#12]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#130L]
+Results [2]: [results#12, count(1)#130L AS n#129L]
+
+(5) Exchange
+Input [2]: [results#12, n#129L]
+Arguments: rangepartitioning(n#129L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=531]
+
+(6) Sort
+Input [2]: [results#12, n#129L]
+Arguments: [n#129L DESC NULLS LAST], true, 0
+
+(7) AdaptiveSparkPlan
+Output [2]: [results#12, n#129L]
+Arguments: isFinalPlan=false
+
+

@@ -1,0 +1,54 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- TakeOrderedAndProject (7)
+   +- HashAggregate (6)
+      +- Exchange (5)
+         +- HashAggregate (4)
+            +- Project (3)
+               +- Filter (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [facility_type#58, results#66, inspection_year#71]
+Batched: true
+Location: InMemoryFileIndex [file:/home/malak/chicago-food-lakehouse/data/parquet/snappy]
+PartitionFilters: [isnotnull(inspection_year#71), (inspection_year#71 = 2024)]
+PushedFilters: [IsNotNull(results), EqualTo(results,Fail)]
+ReadSchema: struct<facility_type:string,results:string>
+
+(2) Filter
+Input [3]: [facility_type#58, results#66, inspection_year#71]
+Condition : (isnotnull(results#66) AND (results#66 = Fail))
+
+(3) Project
+Output [1]: [facility_type#58]
+Input [3]: [facility_type#58, results#66, inspection_year#71]
+
+(4) HashAggregate
+Input [1]: [facility_type#58]
+Keys [1]: [facility_type#58]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#196L]
+Results [2]: [facility_type#58, count#197L]
+
+(5) Exchange
+Input [2]: [facility_type#58, count#197L]
+Arguments: hashpartitioning(facility_type#58, 8), ENSURE_REQUIREMENTS, [plan_id=969]
+
+(6) HashAggregate
+Input [2]: [facility_type#58, count#197L]
+Keys [1]: [facility_type#58]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#193L]
+Results [2]: [facility_type#58, count(1)#193L AS fails#192L]
+
+(7) TakeOrderedAndProject
+Input [2]: [facility_type#58, fails#192L]
+Arguments: 10, [fails#192L DESC NULLS LAST], [facility_type#58, fails#192L]
+
+(8) AdaptiveSparkPlan
+Output [2]: [facility_type#58, fails#192L]
+Arguments: isFinalPlan=false
+
+

@@ -1,0 +1,52 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [2]: [results#66, inspection_year#71]
+Batched: true
+Location: InMemoryFileIndex [file:/home/malak/chicago-food-lakehouse/data/parquet/snappy]
+ReadSchema: struct<results:string>
+
+(2) Project
+Output [1]: [results#66]
+Input [2]: [results#66, inspection_year#71]
+
+(3) HashAggregate
+Input [1]: [results#66]
+Keys [1]: [results#66]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#139L]
+Results [2]: [results#66, count#140L]
+
+(4) Exchange
+Input [2]: [results#66, count#140L]
+Arguments: hashpartitioning(results#66, 8), ENSURE_REQUIREMENTS, [plan_id=550]
+
+(5) HashAggregate
+Input [2]: [results#66, count#140L]
+Keys [1]: [results#66]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#136L]
+Results [2]: [results#66, count(1)#136L AS n#135L]
+
+(6) Exchange
+Input [2]: [results#66, n#135L]
+Arguments: rangepartitioning(n#135L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=553]
+
+(7) Sort
+Input [2]: [results#66, n#135L]
+Arguments: [n#135L DESC NULLS LAST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [2]: [results#66, n#135L]
+Arguments: isFinalPlan=false
+
+

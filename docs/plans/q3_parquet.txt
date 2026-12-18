@@ -1,0 +1,47 @@
+== Physical Plan ==
+AdaptiveSparkPlan (7)
++- Sort (6)
+   +- Exchange (5)
+      +- HashAggregate (4)
+         +- Exchange (3)
+            +- HashAggregate (2)
+               +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [risk#59, results#66, inspection_year#71]
+Batched: true
+Location: InMemoryFileIndex [file:/home/malak/chicago-food-lakehouse/data/parquet/snappy]
+ReadSchema: struct<risk:string,results:string>
+
+(2) HashAggregate
+Input [3]: [risk#59, results#66, inspection_year#71]
+Keys [2]: [inspection_year#71, risk#59]
+Functions [2]: [partial_count(1), partial_avg(CASE WHEN (results#66 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#361L, sum#362, count#363L]
+Results [5]: [inspection_year#71, risk#59, count#364L, sum#365, count#366L]
+
+(3) Exchange
+Input [5]: [inspection_year#71, risk#59, count#364L, sum#365, count#366L]
+Arguments: hashpartitioning(inspection_year#71, risk#59, 8), ENSURE_REQUIREMENTS, [plan_id=1513]
+
+(4) HashAggregate
+Input [5]: [inspection_year#71, risk#59, count#364L, sum#365, count#366L]
+Keys [2]: [inspection_year#71, risk#59]
+Functions [2]: [count(1), avg(CASE WHEN (results#66 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#355L, avg(CASE WHEN (results#66 = Fail) THEN 1 ELSE 0 END)#356]
+Results [4]: [inspection_year#71, risk#59, count(1)#355L AS n#353L, round((100.0 * avg(CASE WHEN (results#66 = Fail) THEN 1 ELSE 0 END)#356), 2) AS fail_pct#354]
+
+(5) Exchange
+Input [4]: [inspection_year#71, risk#59, n#353L, fail_pct#354]
+Arguments: rangepartitioning(inspection_year#71 ASC NULLS FIRST, risk#59 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1516]
+
+(6) Sort
+Input [4]: [inspection_year#71, risk#59, n#353L, fail_pct#354]
+Arguments: [inspection_year#71 ASC NULLS FIRST, risk#59 ASC NULLS FIRST], true, 0
+
+(7) AdaptiveSparkPlan
+Output [4]: [inspection_year#71, risk#59, n#353L, fail_pct#354]
+Arguments: isFinalPlan=false
+
+

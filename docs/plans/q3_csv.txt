@@ -1,0 +1,52 @@
+== Physical Plan ==
+AdaptiveSparkPlan (8)
++- Sort (7)
+   +- Exchange (6)
+      +- HashAggregate (5)
+         +- Exchange (4)
+            +- HashAggregate (3)
+               +- Project (2)
+                  +- Scan csv  (1)
+
+
+(1) Scan csv 
+Output [3]: [risk#5, inspection_date#10, results#12]
+Batched: false
+Location: InMemoryFileIndex [file:/home/malak/chicago-food-lakehouse/data/food_inspections.csv]
+ReadSchema: struct<risk:string,inspection_date:date,results:string>
+
+(2) Project
+Output [3]: [risk#5, results#12, year(inspection_date#10) AS inspection_year#34]
+Input [3]: [risk#5, inspection_date#10, results#12]
+
+(3) HashAggregate
+Input [3]: [risk#5, results#12, inspection_year#34]
+Keys [2]: [inspection_year#34, risk#5]
+Functions [2]: [partial_count(1), partial_avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [3]: [count#347L, sum#348, count#349L]
+Results [5]: [inspection_year#34, risk#5, count#350L, sum#351, count#352L]
+
+(4) Exchange
+Input [5]: [inspection_year#34, risk#5, count#350L, sum#351, count#352L]
+Arguments: hashpartitioning(inspection_year#34, risk#5, 8), ENSURE_REQUIREMENTS, [plan_id=1493]
+
+(5) HashAggregate
+Input [5]: [inspection_year#34, risk#5, count#350L, sum#351, count#352L]
+Keys [2]: [inspection_year#34, risk#5]
+Functions [2]: [count(1), avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)]
+Aggregate Attributes [2]: [count(1)#341L, avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)#342]
+Results [4]: [inspection_year#34, risk#5, count(1)#341L AS n#339L, round((100.0 * avg(CASE WHEN (results#12 = Fail) THEN 1 ELSE 0 END)#342), 2) AS fail_pct#340]
+
+(6) Exchange
+Input [4]: [inspection_year#34, risk#5, n#339L, fail_pct#340]
+Arguments: rangepartitioning(inspection_year#34 ASC NULLS FIRST, risk#5 ASC NULLS FIRST, 8), ENSURE_REQUIREMENTS, [plan_id=1496]
+
+(7) Sort
+Input [4]: [inspection_year#34, risk#5, n#339L, fail_pct#340]
+Arguments: [inspection_year#34 ASC NULLS FIRST, risk#5 ASC NULLS FIRST], true, 0
+
+(8) AdaptiveSparkPlan
+Output [4]: [inspection_year#34, risk#5, n#339L, fail_pct#340]
+Arguments: isFinalPlan=false
+
+

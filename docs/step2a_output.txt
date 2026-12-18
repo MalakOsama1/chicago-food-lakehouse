@@ -1,0 +1,69 @@
+26/12/17 22:44:32 WARN Utils: Your hostname, malak-VMware-Virtual-Platform resolves to a loopback address: 127.0.1.1; using 192.168.27.130 instead (on interface ens33)
+26/12/17 22:44:32 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/home/malak/chicago-food-lakehouse/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/malak/.ivy2/cache
+The jars for the packages stored in: /home/malak/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-2a2a5441-a6dc-44af-9d50-683efc9210fc;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 267ms :: artifacts dl 10ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-2a2a5441-a6dc-44af-9d50-683efc9210fc
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/11ms)
+26/12/17 22:44:32 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+=== SCHEMA ===
+root
+ |-- inspection_id: integer (nullable = true)
+ |-- dba_name: string (nullable = true)
+ |-- aka_name: string (nullable = true)
+ |-- license_no: string (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- risk: string (nullable = true)
+ |-- address: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- state: string (nullable = true)
+ |-- zip: string (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_type: string (nullable = true)
+ |-- results: string (nullable = true)
+ |-- violations: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- location: string (nullable = true)
+
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                Row count: 320014  (CSV scan took 6.08s)
+[Stage 3:>                                                          (0 + 1) / 1]                                                                                +----------+----------+----------+------------+
+|  min_date|  max_date|null_dates|distinct_ids|
++----------+----------+----------+------------+
+|2010-01-04|2026-12-16|         0|      320014|
++----------+----------+----------+------------+
+
+[Stage 9:>                                                          (0 + 1) / 1]                                                                                Parquet (snappy, partitioned by inspection_year) written in 14.05s
+=== SIZES ===
+336M	/home/malak/chicago-food-lakehouse/data/food_inspections.csv
+111M	/home/malak/chicago-food-lakehouse/data/parquet/snappy
+
+inspection_year=2010
+inspection_year=2011
+inspection_year=2012
+inspection_year=2013
+inspection_year=2014
+inspection_year=2015
+inspection_year=2016
+inspection_year=2017
+

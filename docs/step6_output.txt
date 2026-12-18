@@ -1,0 +1,94 @@
+26/12/18 14:13:47 WARN Utils: Your hostname, malak-VMware-Virtual-Platform resolves to a loopback address: 127.0.1.1; using 192.168.27.130 instead (on interface ens33)
+26/12/18 14:13:47 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/home/malak/chicago-food-lakehouse/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/malak/.ivy2/cache
+The jars for the packages stored in: /home/malak/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-1b41e79e-7bb3-4664-9783-3ea076dbb96e;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 1512ms :: artifacts dl 35ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-1b41e79e-7bb3-4664-9783-3ea076dbb96e
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/24ms)
+26/12/18 14:13:51 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+=== INC A: INITIAL LOAD AND INCREMENTAL BATCHES ===
+batch 1 [2010-01-01..2022-12-31] rows_in= 247654 inserted= 247654 updated=    0 table_rows= 247654 distinct_ids= 247654 time= 67.0s
+batch 2 [2023-01-01..2024-12-31] rows_in=  37489 inserted=  37489 updated=    0 table_rows= 285143 distinct_ids= 285143 time= 32.9s
+batch 3 [2025-01-01..2025-12-31] rows_in=  19205 inserted=  19205 updated=    0 table_rows= 304348 distinct_ids= 304348 time= 23.7s
+batch 4 [2026-01-01..2026-12-31] rows_in=  15666 inserted=  15666 updated=    0 table_rows= 320014 distinct_ids= 320014 time= 27.3s
+
+=== INC B: RERUN OF BATCHES 3 AND 2 (IDEMPOTENCY) ===
+batch 3 [2025-01-01..2025-12-31] rows_in=  19205 inserted=      0 updated=    0 table_rows= 320014 distinct_ids= 320014 time= 29.6s
+batch 2 [2023-01-01..2024-12-31] rows_in=  37489 inserted=      0 updated=    0 table_rows= 320014 distinct_ids= 320014 time= 27.4s
+Silver rows=320014 | incremental table rows=320014 | distinct IDs=320014 | duplicates=0
+Incremental gold table total inspections=320014 (matches silver: True)
++-------+---------+--------+-------+
+|version|operation|inserted|updated|
++-------+---------+--------+-------+
+|      5|    MERGE|       0|      0|
+|      4|    MERGE|       0|      0|
+|      3|    MERGE|   15666|      0|
+|      2|    MERGE|   19205|      0|
+|      1|    MERGE|   37489|      0|
+|      0|    WRITE|    NULL|   NULL|
++-------+---------+--------+-------+
+
+
+=== OPT A: PARTITION PRUNING (partitioned vs unpartitioned Delta) ===
+Before (unpartitioned): runs=[1.82, 1.63, 1.51] median=1.63s
+After  (partitioned by inspection_year): runs=[4.09, 3.19, 2.06] median=3.19s | speedup 0.5x
+  [plan before]
+      PushedFilters: [IsNotNull(inspection_year), EqualTo(inspection_year,2025)]
+  [plan after]
+      PartitionFilters: [isnotnull(inspection_year#63), (inspection_year#63 = 2025)]
+
+=== OPT B: CACHING ===
+Before (no cache), 3 queries: runs=[4.33, 3.74, 3.81] median=3.81s
+Cache materialization (one-time cost): 3.42s
+After  (cached), 3 queries: runs=[1.2, 1.73, 1.68] median=1.68s | speedup 2.3x
+  [plan after (cached)]
+      +- FileScan parquet [inspection_id#48,facility_type#52,results#59,risk_level#68,is_fail#70,violation_count#72,inspection_year#63] Batched: true, DataFilters: [], Format: Parquet, Location: P
+  [plan before (not cached)]
+
+=== OPT C: BROADCAST JOIN ===
+Small dimension rows: 65 | large side rows: 1034647
+Before (sort-merge join): runs=[2.56, 2.33, 2.68] median=2.56s
+After  (broadcast join):  runs=[2.21, 2.15, 2.23] median=2.21s | speedup 1.2x
+  [plan before]
+      +- * SortMergeJoin Inner (14)
+      PushedFilters: [IsNotNull(violation_code)]
+      PushedFilters: [IsNotNull(violation_code)]
+      (14) SortMergeJoin [codegen id : 5]
+      Join type: Inner
+      Join condition: None
+  [plan after]
+      +- * BroadcastHashJoin Inner BuildRight (13)
+      +- BroadcastExchange (12)
+      PushedFilters: [IsNotNull(violation_code)]
+      PushedFilters: [IsNotNull(violation_code)]
+      (12) BroadcastExchange
+      (13) BroadcastHashJoin [codegen id : 3]
+      Join type: Inner
+      Join condition: None
+
+=== OPT SUMMARY ===
+technique               before (s)   after (s)   speedup
+Partition pruning             1.63        3.19      0.5x
+Caching                       3.81        1.68      2.3x
+Broadcast join                2.56        2.21      1.2x
+ALL_DONE

@@ -1,0 +1,37 @@
+Official row count: 320014
+Download started (UTC): 2026-12-17 19:49
+  downloaded 10000 / 320014
+  downloaded 20000 / 320014
+  downloaded 30000 / 320014
+  downloaded 40000 / 320014
+  downloaded 50000 / 320014
+  downloaded 60000 / 320014
+  downloaded 70000 / 320014
+  downloaded 80000 / 320014
+  retry 1/6: IncompleteRead(10892057 bytes read)
+  downloaded 90000 / 320014
+  downloaded 100000 / 320014
+  downloaded 110000 / 320014
+  downloaded 120000 / 320014
+  downloaded 130000 / 320014
+  downloaded 140000 / 320014
+  downloaded 150000 / 320014
+  downloaded 160000 / 320014
+  downloaded 170000 / 320014
+  downloaded 180000 / 320014
+  downloaded 190000 / 320014
+  downloaded 200000 / 320014
+  downloaded 210000 / 320014
+  downloaded 220000 / 320014
+  downloaded 230000 / 320014
+  downloaded 240000 / 320014
+  downloaded 250000 / 320014
+  downloaded 260000 / 320014
+  downloaded 270000 / 320014
+  downloaded 280000 / 320014
+  downloaded 290000 / 320014
+  downloaded 300000 / 320014
+  downloaded 310000 / 320014
+  downloaded 320000 / 320014
+  downloaded 320014 / 320014
+Rows written: 320014 | matches official count: True

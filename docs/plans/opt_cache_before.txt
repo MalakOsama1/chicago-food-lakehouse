@@ -1,0 +1,51 @@
+== Physical Plan ==
+* Sort (8)
++- Exchange (7)
+   +- * HashAggregate (6)
+      +- Exchange (5)
+         +- * HashAggregate (4)
+            +- * Project (3)
+               +- * ColumnarToRow (2)
+                  +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [3]: [facility_type#52, is_fail#70, inspection_year#63]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/malak/chicago-food-lakehouse/data/delta/silver_inspections]
+ReadSchema: struct<facility_type:string,is_fail:boolean>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [3]: [facility_type#52, is_fail#70, inspection_year#63]
+
+(3) Project [codegen id : 1]
+Output [2]: [facility_type#52, is_fail#70]
+Input [3]: [facility_type#52, is_fail#70, inspection_year#63]
+
+(4) HashAggregate [codegen id : 1]
+Input [2]: [facility_type#52, is_fail#70]
+Keys [1]: [facility_type#52]
+Functions [2]: [partial_count(1), partial_avg(cast(is_fail#70 as int))]
+Aggregate Attributes [3]: [count#30523L, sum#30524, count#30525L]
+Results [4]: [facility_type#52, count#30526L, sum#30527, count#30528L]
+
+(5) Exchange
+Input [4]: [facility_type#52, count#30526L, sum#30527, count#30528L]
+Arguments: hashpartitioning(facility_type#52, 8), ENSURE_REQUIREMENTS, [plan_id=9388]
+
+(6) HashAggregate [codegen id : 2]
+Input [4]: [facility_type#52, count#30526L, sum#30527, count#30528L]
+Keys [1]: [facility_type#52]
+Functions [2]: [count(1), avg(cast(is_fail#70 as int))]
+Aggregate Attributes [2]: [count(1)#30402L, avg(cast(is_fail#70 as int))#30403]
+Results [3]: [facility_type#52, count(1)#30402L AS n#30400L, round((100.0 * avg(cast(is_fail#70 as int))#30403), 2) AS fr#30401]
+
+(7) Exchange
+Input [3]: [facility_type#52, n#30400L, fr#30401]
+Arguments: rangepartitioning(n#30400L DESC NULLS LAST, 8), ENSURE_REQUIREMENTS, [plan_id=9392]
+
+(8) Sort [codegen id : 3]
+Input [3]: [facility_type#52, n#30400L, fr#30401]
+Arguments: [n#30400L DESC NULLS LAST], true, 0
+
+

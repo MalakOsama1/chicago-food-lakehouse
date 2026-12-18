@@ -1,0 +1,112 @@
+== Physical Plan ==
+TakeOrderedAndProject (18)
++- * HashAggregate (17)
+   +- * HashAggregate (16)
+      +- * Project (15)
+         +- * SortMergeJoin Inner (14)
+            :- * Sort (5)
+            :  +- Exchange (4)
+            :     +- * Filter (3)
+            :        +- * ColumnarToRow (2)
+            :           +- Scan parquet  (1)
+            +- SortAggregate (13)
+               +- * Sort (12)
+                  +- Exchange (11)
+                     +- SortAggregate (10)
+                        +- * Sort (9)
+                           +- * Filter (8)
+                              +- * ColumnarToRow (7)
+                                 +- Scan parquet  (6)
+
+
+(1) Scan parquet 
+Output [1]: [violation_code#30569]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/malak/chicago-food-lakehouse/data/delta/silver_violations]
+PushedFilters: [IsNotNull(violation_code)]
+ReadSchema: struct<violation_code:int>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [1]: [violation_code#30569]
+
+(3) Filter [codegen id : 1]
+Input [1]: [violation_code#30569]
+Condition : isnotnull(violation_code#30569)
+
+(4) Exchange
+Input [1]: [violation_code#30569]
+Arguments: hashpartitioning(violation_code#30569, 8), ENSURE_REQUIREMENTS, [plan_id=10985]
+
+(5) Sort [codegen id : 2]
+Input [1]: [violation_code#30569]
+Arguments: [violation_code#30569 ASC NULLS FIRST], false, 0
+
+(6) Scan parquet 
+Output [2]: [violation_code#32925, violation_desc#32926]
+Batched: true
+Location: PreparedDeltaFileIndex [file:/home/malak/chicago-food-lakehouse/data/delta/silver_violations]
+PushedFilters: [IsNotNull(violation_code)]
+ReadSchema: struct<violation_code:int,violation_desc:string>
+
+(7) ColumnarToRow [codegen id : 3]
+Input [2]: [violation_code#32925, violation_desc#32926]
+
+(8) Filter [codegen id : 3]
+Input [2]: [violation_code#32925, violation_desc#32926]
+Condition : isnotnull(violation_code#32925)
+
+(9) Sort [codegen id : 3]
+Input [2]: [violation_code#32925, violation_desc#32926]
+Arguments: [violation_code#32925 ASC NULLS FIRST], false, 0
+
+(10) SortAggregate
+Input [2]: [violation_code#32925, violation_desc#32926]
+Keys [1]: [violation_code#32925]
+Functions [1]: [partial_max(violation_desc#32926)]
+Aggregate Attributes [1]: [max#33011]
+Results [2]: [violation_code#32925, max#33012]
+
+(11) Exchange
+Input [2]: [violation_code#32925, max#33012]
+Arguments: hashpartitioning(violation_code#32925, 8), ENSURE_REQUIREMENTS, [plan_id=10996]
+
+(12) Sort [codegen id : 4]
+Input [2]: [violation_code#32925, max#33012]
+Arguments: [violation_code#32925 ASC NULLS FIRST], false, 0
+
+(13) SortAggregate
+Input [2]: [violation_code#32925, max#33012]
+Keys [1]: [violation_code#32925]
+Functions [1]: [max(violation_desc#32926)]
+Aggregate Attributes [1]: [max(violation_desc#32926)#30580]
+Results [2]: [violation_code#32925, max(violation_desc#32926)#30580 AS violation_desc#30579]
+
+(14) SortMergeJoin [codegen id : 5]
+Left keys [1]: [violation_code#30569]
+Right keys [1]: [violation_code#32925]
+Join type: Inner
+Join condition: None
+
+(15) Project [codegen id : 5]
+Output [2]: [violation_code#32925, violation_desc#30579]
+Input [3]: [violation_code#30569, violation_code#32925, violation_desc#30579]
+
+(16) HashAggregate [codegen id : 5]
+Input [2]: [violation_code#32925, violation_desc#30579]
+Keys [2]: [violation_code#32925, violation_desc#30579]
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#33009L]
+Results [3]: [violation_code#32925, violation_desc#30579, count#33010L]
+
+(17) HashAggregate [codegen id : 5]
+Input [3]: [violation_code#32925, violation_desc#30579, count#33010L]
+Keys [2]: [violation_code#32925, violation_desc#30579]
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#32928L]
+Results [3]: [violation_code#32925, violation_desc#30579, count(1)#32928L AS n#32920L]
+
+(18) TakeOrderedAndProject
+Input [3]: [violation_code#32925, violation_desc#30579, n#32920L]
+Arguments: 10, [n#32920L DESC NULLS LAST], [violation_code#32925, violation_desc#30579, n#32920L]
+
+

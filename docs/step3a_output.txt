@@ -1,0 +1,154 @@
+26/12/17 22:46:41 WARN Utils: Your hostname, malak-VMware-Virtual-Platform resolves to a loopback address: 127.0.1.1; using 192.168.27.130 instead (on interface ens33)
+26/12/17 22:46:41 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/home/malak/chicago-food-lakehouse/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/malak/.ivy2/cache
+The jars for the packages stored in: /home/malak/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-49368b74-e6ed-4a17-b673-7507455cc0f8;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 226ms :: artifacts dl 10ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-49368b74-e6ed-4a17-b673-7507455cc0f8
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/7ms)
+26/12/17 22:46:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                [Stage 1:>                                                          (0 + 4) / 4][Stage 1:=============================>                             (2 + 2) / 4][Stage 1:============================================>              (3 + 1) / 4]                                                                                === BRONZE ===
+[Stage 5:>                                                         (0 + 4) / 50][Stage 5:=====>                                                    (5 + 4) / 50][Stage 5:==========>                                               (9 + 4) / 50][Stage 5:=============>                                           (12 + 5) / 50][Stage 5:==================>                                      (16 + 4) / 50][Stage 5:======================>                                  (20 + 4) / 50][Stage 5:=============================>                           (26 + 4) / 50][Stage 5:===================================>                     (31 + 4) / 50][Stage 5:=======================================>                 (35 + 4) / 50][Stage 5:=============================================>           (40 + 5) / 50][Stage 5:===================================================>     (45 + 4) / 50]                                                                                Bronze rows: 320014
+root
+ |-- inspection_id: integer (nullable = true)
+ |-- dba_name: string (nullable = true)
+ |-- aka_name: string (nullable = true)
+ |-- license_no: string (nullable = true)
+ |-- facility_type: string (nullable = true)
+ |-- risk: string (nullable = true)
+ |-- address: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- state: string (nullable = true)
+ |-- zip: string (nullable = true)
+ |-- inspection_date: date (nullable = true)
+ |-- inspection_type: string (nullable = true)
+ |-- results: string (nullable = true)
+ |-- violations: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- location: string (nullable = true)
+ |-- inspection_year: integer (nullable = true)
+ |-- _ingest_ts: timestamp (nullable = true)
+ |-- _source_file: string (nullable = true)
+ |-- _batch_id: integer (nullable = true)
+
++-------+-----------------------+---------+----------------------------------------------------------------------+
+|version|timestamp              |operation|operationMetrics                                                      |
++-------+-----------------------+---------+----------------------------------------------------------------------+
+|0      |2026-12-17 20:47:08.468|WRITE    |{numFiles -> 17, numOutputRows -> 320014, numOutputBytes -> 114863240}|
++-------+-----------------------+---------+----------------------------------------------------------------------+
+
+=== PROFILE: null counts per column ===
+[Stage 11:=>                                                       (1 + 6) / 50][Stage 11:============>                                           (11 + 4) / 50][Stage 11:======================>                                 (20 + 4) / 50][Stage 11:==============================>                         (27 + 4) / 50][Stage 11:======================================>                 (34 + 4) / 50][Stage 11:=============================================>          (41 + 4) / 50][Stage 11:======================================================> (49 + 1) / 50]                                                                                [Stage 16:=========================================>              (37 + 4) / 50]                                                                                [Stage 17:>                                                         (0 + 4) / 4][Stage 17:=============================>                            (2 + 2) / 4]                                                                                -RECORD 0----------------
+ inspection_id   | 0     
+ dba_name        | 0     
+ aka_name        | 2424  
+ license_no      | 19    
+ facility_type   | 5368  
+ risk            | 88    
+ address         | 0     
+ city            | 185   
+ state           | 76    
+ zip             | 43    
+ inspection_date | 0     
+ inspection_type | 1     
+ results         | 0     
+ violations      | 90510 
+ latitude        | 1069  
+ longitude       | 1069  
+ location        | 1069  
+ inspection_year | 0     
+
+=== PROFILE: results / risk values ===
++--------------------+------+
+|results             |n     |
++--------------------+------+
+|Pass                |165705|
+|Fail                |61605 |
+|Pass w/ Conditions  |47321 |
+|Out of Business     |26123 |
+|No Entry            |14468 |
+|Not Ready           |4696  |
+|Business Not Located|96    |
++--------------------+------+
+
++---------------+------+
+|risk           |n     |
++---------------+------+
+|Risk 1 (High)  |238449|
+|Risk 2 (Medium)|56629 |
+|Risk 3 (Low)   |24755 |
+|All            |93    |
+|NULL           |88    |
++---------------+------+
+
+=== PROFILE: facility_type ===
+[Stage 32:>                                                         (0 + 4) / 4]                                                                                +------------+-------------------+
+|raw_distinct|normalized_distinct|
++------------+-------------------+
+|         529|                475|
++------------+-------------------+
+
++-------------------------------+------+
+|facility_type                  |n     |
++-------------------------------+------+
+|Restaurant                     |217285|
+|Grocery Store                  |38235 |
+|School                         |19901 |
+|Children's Services Facility   |8061  |
+|NULL                           |5368  |
+|Bakery                         |4597  |
+|Daycare Above and Under 2 Years|4191  |
+|Daycare (2 - 6 Years)          |3271  |
+|Long Term Care                 |2464  |
+|Catering                       |1982  |
+|Liquor                         |1392  |
+|Mobile Food Preparer           |1337  |
++-------------------------------+------+
+
+=== PROFILE: duplicate inspection_id ===
+[Stage 45:>                                                         (0 + 4) / 4]                                                                                +-------------+---+---+---+---+
+|inspection_id|n  |dba|d1 |d2 |
++-------------+---+---+---+---+
++-------------+---+---+---+---+
+
+=== PROFILE: null inspection_date rows ===
+[Stage 53:==================================>                     (31 + 4) / 50][Stage 53:====================================================>   (47 + 3) / 50]                                                                                +-------------+--------+-------+---------------+
+|inspection_id|dba_name|results|inspection_type|
++-------------+--------+-------+---------------+
++-------------+--------+-------+---------------+
+
+=== PROFILE: bad zip / state / coordinates ===
++-------+------------+----------------+-------------------+
+|bad_zip|non_il_state|non_chicago_city|coords_out_of_range|
++-------+------------+----------------+-------------------+
+|      0|          25|             584|                  0|
++-------+------------+----------------+-------------------+
+
+=== PROFILE: violations sample ===
++---------------+
+|null_violations|
++---------------+
+|          90510|
++---------------+
+
+[Stage 65:=========================================>              (37 + 4) / 50]                                                                                5. PROCEDURES FOR RESPONDING TO VOMITING AND DIARRHEAL EVENTS - Comments: FOUND NO VOMIT SPILL KIT/WITH DISINFECTANT RATED FOR NOROVIRUS. PRIORTY FOUNDATION. NO CITATION ISSUED.7-38-005. MUST PROVIDE. | 37. FOOD PROPERLY LABELED; ORIGINAL CONTAINER - Comments: FOUND PREPACKAGED SPICES WITH NO LABELS ON SHELVING UNITS. MUST PROVIDE. | 39. CONTAMINATION PREVENTED DURING FOOD PREPARATION, STORAGE & DISPLAY - Comments: FOUND DRAINAGE PIPING ABOVE FOOD AND UTENSIL STORAGE AT DISHWASHING AREAS. MUST COVER. | 49. NON-FOOD/FOOD CONTACT SURFACES CLEAN - Comments: FOUND 3 COMPARTMENT SINK AND HANDSINK NOT CLEAN. MUST CLEAN AND SANITIZE. | 51. PLUMBING INSTALLED; PROPER BACKFLOW DEVICES - Comments: FOU

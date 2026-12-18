@@ -1,0 +1,278 @@
+26/12/18 13:29:32 WARN Utils: Your hostname, malak-VMware-Virtual-Platform resolves to a loopback address: 127.0.1.1; using 192.168.27.130 instead (on interface ens33)
+26/12/18 13:29:32 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/home/malak/chicago-food-lakehouse/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/malak/.ivy2/cache
+The jars for the packages stored in: /home/malak/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-5a929992-422d-44e3-913e-6b3dd39deea5;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 723ms :: artifacts dl 27ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-5a929992-422d-44e3-913e-6b3dd39deea5
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/38ms)
+26/12/18 13:29:35 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                === DELTA A: APPEND AND MERGE ===
+[Stage 1:>                                                          (0 + 1) / 1][Stage 3:>                                                         (0 + 4) / 50][Stage 3:>                                                         (0 + 7) / 50][Stage 3:====>                                                     (4 + 4) / 50][Stage 3:=====>                                                    (5 + 4) / 50][Stage 3:========>                                                 (7 + 5) / 50][Stage 3:=========>                                                (8 + 4) / 50][Stage 3:==========>                                               (9 + 4) / 50][Stage 3:============>                                            (11 + 4) / 50][Stage 3:=============>                                           (12 + 4) / 50][Stage 3:==============>                                          (13 + 4) / 50][Stage 3:=================>                                       (15 + 4) / 50][Stage 3:==================>                                      (16 + 4) / 50][Stage 3:===================>                                     (17 + 4) / 50][Stage 3:====================>                                    (18 + 4) / 50][Stage 3:======================>                                  (20 + 4) / 50][Stage 3:=======================>                                 (21 + 4) / 50][Stage 3:=========================>                               (22 + 4) / 50][Stage 3:==========================>                              (23 + 4) / 50][Stage 3:==========================>                              (23 + 5) / 50][Stage 3:===========================>                             (24 + 4) / 50][Stage 3:=============================>                           (26 + 4) / 50][Stage 3:===============================>                         (28 + 4) / 50][Stage 3:==================================>                      (30 + 4) / 50][Stage 3:====================================>                    (32 + 4) / 50][Stage 3:======================================>                  (34 + 4) / 50][Stage 3:=========================================>               (36 + 4) / 50][Stage 3:==========================================>              (37 + 4) / 50][Stage 3:==============================================>          (41 + 4) / 50][Stage 3:==============================================>          (41 + 5) / 50][Stage 3:====================================================>    (46 + 4) / 50]                                                                                [Stage 4:>                                                          (0 + 4) / 4]                                                                                [Stage 8:>                                                         (0 + 4) / 50][Stage 8:====>                                                     (4 + 4) / 50][Stage 8:====>                                                     (4 + 5) / 50][Stage 8:========>                                                 (7 + 4) / 50][Stage 8:===========>                                             (10 + 4) / 50][Stage 8:=============>                                           (12 + 4) / 50][Stage 8:==================>                                      (16 + 4) / 50][Stage 8:=====================>                                   (19 + 4) / 50][Stage 8:=======================>                                 (21 + 4) / 50][Stage 8:===========================>                             (24 + 4) / 50][Stage 8:==============================>                          (27 + 4) / 50][Stage 8:=================================>                       (29 + 4) / 50][Stage 8:======================================>                  (34 + 4) / 50][Stage 8:=========================================>               (36 + 4) / 50][Stage 8:============================================>            (39 + 4) / 50][Stage 8:=================================================>       (43 + 4) / 50][Stage 8:===================================================>     (45 + 4) / 50][Stage 8:======================================================>  (48 + 2) / 50]                                                                                v0 initial load rows : 9925
+[Stage 13:==============>                                         (13 + 4) / 50][Stage 13:===================>                                    (17 + 4) / 50][Stage 13:========================>                               (22 + 4) / 50][Stage 13:==========================>                             (24 + 5) / 50][Stage 13:================================>                       (29 + 4) / 50][Stage 13:====================================>                   (33 + 4) / 50][Stage 13:=========================================>              (37 + 4) / 50][Stage 13:==========================================>             (38 + 4) / 50][Stage 13:===============================================>        (42 + 4) / 50][Stage 13:====================================================>   (47 + 3) / 50]                                                                                [Stage 14:>                                                         (0 + 4) / 4][Stage 14:==============>                                           (1 + 3) / 4][Stage 14:=============================>                            (2 + 2) / 4]                                                                                [Stage 18:=====>                                                   (5 + 4) / 50][Stage 18:=========>                                               (8 + 4) / 50][Stage 18:============>                                           (11 + 4) / 50][Stage 18:==============>                                         (13 + 4) / 50][Stage 18:===================>                                    (17 + 4) / 50][Stage 18:=====================>                                  (19 + 4) / 50][Stage 18:========================>                               (22 + 4) / 50][Stage 18:============================>                           (25 + 4) / 50][Stage 18:===============================>                        (28 + 4) / 50][Stage 18:==================================>                     (31 + 5) / 50][Stage 18:=======================================>                (35 + 4) / 50][Stage 18:==========================================>             (38 + 4) / 50][Stage 18:=============================================>          (41 + 4) / 50][Stage 18:================================================>       (43 + 4) / 50][Stage 18:======================================================> (49 + 1) / 50]                                                                                [Stage 23:======================>                                 (20 + 4) / 50][Stage 23:===============================>                        (28 + 4) / 50][Stage 23:========================================>               (36 + 4) / 50][Stage 23:================================================>       (43 + 4) / 50]                                                                                v1 after APPEND rows : 19205 (appended 9280)
+[Stage 28:============================>                           (25 + 5) / 50][Stage 28:====================================>                   (33 + 4) / 50][Stage 28:=============================================>          (41 + 4) / 50]                                                                                [Stage 31:============================>                           (25 + 4) / 50][Stage 31:===================================>                    (32 + 4) / 50][Stage 31:================================================>       (43 + 4) / 50]                                                                                [Stage 35:=================================>                      (30 + 4) / 50][Stage 35:==========================================>             (38 + 4) / 50]                                                                                [Stage 37:=====================================================>  (48 + 2) / 50]                                                                                [Stage 38:=============================>                            (2 + 2) / 4][Stage 39:>                                                         (0 + 4) / 4]                                                                                [Stage 44:>                                                        (0 + 4) / 50][Stage 44:====>                                                    (4 + 4) / 50][Stage 44:=========>                                               (8 + 4) / 50][Stage 44:==============>                                         (13 + 4) / 50][Stage 44:=====================>                                  (19 + 4) / 50][Stage 44:=======================>                                (21 + 4) / 50][Stage 44:==========================>                             (24 + 4) / 50][Stage 44:===============================>                        (28 + 5) / 50][Stage 44:===================================>                    (32 + 4) / 50][Stage 44:=========================================>              (37 + 4) / 50][Stage 44:===============================================>        (42 + 5) / 50][Stage 44:======================================================> (49 + 1) / 50]                                                                                [Stage 49:================================>                       (29 + 4) / 50][Stage 49:============================================>           (40 + 4) / 50][Stage 49:==================================================>     (45 + 4) / 50]                                                                                [Stage 51:>                                                         (0 + 4) / 4]                                                                                [Stage 61:>                                                         (0 + 1) / 1]                                                                                [Stage 65:====>                                                    (4 + 4) / 50][Stage 65:======>                                                  (6 + 4) / 50][Stage 65:=========>                                               (8 + 4) / 50][Stage 65:==========>                                              (9 + 4) / 50][Stage 65:===========>                                            (10 + 4) / 50][Stage 65:=============>                                          (12 + 5) / 50][Stage 65:===============>                                        (14 + 4) / 50][Stage 65:=================>                                      (16 + 4) / 50][Stage 65:=====================>                                  (19 + 4) / 50][Stage 65:======================>                                 (20 + 4) / 50][Stage 65:=========================>                              (23 + 4) / 50][Stage 65:============================>                           (25 + 4) / 50][Stage 65:=============================>                          (26 + 4) / 50][Stage 65:================================>                       (29 + 4) / 50][Stage 65:=================================>                      (30 + 4) / 50][Stage 65:===================================>                    (32 + 4) / 50][Stage 65:======================================>                 (34 + 4) / 50][Stage 65:========================================>               (36 + 4) / 50][Stage 65:==========================================>             (38 + 4) / 50][Stage 65:============================================>           (40 + 4) / 50][Stage 65:=============================================>          (41 + 4) / 50][Stage 65:=================================================>      (44 + 4) / 50][Stage 65:==================================================>     (45 + 4) / 50][Stage 65:===================================================>    (46 + 4) / 50]                                                                                [Stage 69:=====================>                                  (19 + 4) / 50][Stage 69:=============================>                          (26 + 4) / 50][Stage 69:==================================>                     (31 + 4) / 50][Stage 69:======================================>                 (34 + 4) / 50][Stage 69:==========================================>             (38 + 4) / 50][Stage 69:=============================================>          (41 + 4) / 50][Stage 69:=====================================================>  (48 + 2) / 50]                                                                                v2 after MERGE rows  : 19208 (200 updated, 3 inserted)
+MERGE check, inspection_id 2619880: violation_count 0 -> 1
+
+=== DELTA B: SCHEMA EVOLUTION AND CONSTRAINT ===
+[Stage 74:==========>                                              (9 + 4) / 50][Stage 74:===============>                                        (14 + 4) / 50][Stage 74:=====================>                                  (19 + 5) / 50][Stage 74:========================>                               (22 + 5) / 50][Stage 74:===============================>                        (28 + 4) / 50][Stage 74:===================================>                    (32 + 5) / 50][Stage 74:==========================================>             (38 + 5) / 50][Stage 74:=================================================>      (44 + 4) / 50]                                                                                [Stage 75:>                                                         (0 + 4) / 4][Stage 75:=============================>                            (2 + 2) / 4][Stage 76:>                                                         (0 + 1) / 1]                                                                                [Stage 80:>                                                        (0 + 4) / 50][Stage 80:==>                                                      (2 + 5) / 50][Stage 80:====>                                                    (4 + 4) / 50][Stage 80:=====>                                                   (5 + 4) / 50][Stage 80:=========>                                               (8 + 4) / 50][Stage 80:============>                                           (11 + 4) / 50][Stage 80:===============>                                        (14 + 4) / 50][Stage 80:================>                                       (15 + 4) / 50][Stage 80:====================>                                   (18 + 4) / 50][Stage 80:=====================>                                  (19 + 4) / 50][Stage 80:=======================>                                (21 + 4) / 50][Stage 80:========================>                               (22 + 4) / 50][Stage 80:==========================>                             (24 + 4) / 50][Stage 80:==============================>                         (27 + 4) / 50][Stage 80:=================================>                      (30 + 4) / 50][Stage 80:==================================>                     (31 + 4) / 50][Stage 80:=======================================>                (35 + 4) / 50][Stage 80:========================================>               (36 + 4) / 50][Stage 80:===========================================>            (39 + 4) / 50][Stage 80:================================================>       (43 + 4) / 50][Stage 80:====================================================>   (47 + 3) / 50]                                                                                v3 after schema evolution rows: 19308
+[Stage 85:=======================================>                (35 + 4) / 50]                                                                                new column present: True | rows with note: 100
+[Stage 90:===================================>                    (32 + 5) / 50][Stage 90:===================================================>    (46 + 4) / 50]                                                                                [Stage 92:===========>                                            (10 + 4) / 50][Stage 92:=================>                                      (16 + 4) / 50][Stage 92:=========================>                              (23 + 4) / 50][Stage 92:==============================>                         (27 + 4) / 50][Stage 92:====================================>                   (33 + 4) / 50][Stage 92:==========================================>             (38 + 4) / 50][Stage 92:===============================================>        (42 + 4) / 50][Stage 92:=====================================================>  (48 + 2) / 50]                                                                                +-------------+------------------------+-------+--------------+
+|inspection_id|                dba_name|results|inspector_note|
++-------------+------------------------+-------+--------------+
+|      2609908|      RIVER NORTH BISTRO|   Fail|          NULL|
+|      2609914|          SOLOWAY COFFEE|   Pass|          NULL|
+|      2609919|SUBWAY SANDWICHES #27143|   Fail|          NULL|
++-------------+------------------------+-------+--------------+
+only showing top 3 rows
+
+[Stage 98:====>                                                    (4 + 4) / 50][Stage 98:==========>                                              (9 + 5) / 50][Stage 98:=================>                                      (16 + 5) / 50][Stage 98:========================>                               (22 + 4) / 50][Stage 98:=================================>                      (30 + 4) / 50][Stage 98:=================================================>      (44 + 4) / 50]                                                                                v4 constraint added: valid_results
++-------------------------------+-------------------------------------------------------------------------------------------------------------------------------+
+|key                            |value                                                                                                                          |
++-------------------------------+-------------------------------------------------------------------------------------------------------------------------------+
+|delta.constraints.valid_results|results IN ( 'Pass' , 'Fail' , 'Pass with Conditions' , 'Out of Business' , 'No Entry' , 'Not Ready' , 'Business Not Located' )|
++-------------------------------+-------------------------------------------------------------------------------------------------------------------------------+
+
+[Stage 108:===================>                                   (18 + 4) / 50][Stage 108:=============================>                         (27 + 4) / 50][Stage 108:========================================>              (37 + 4) / 50][Stage 108:==================================================>    (46 + 4) / 50]                                                                                [Stage 112:>                                                        (0 + 1) / 1]26/12/18 13:32:13 ERROR Utils: Aborting task
+org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_results (results IN ('Pass', 'Fail', 'Pass with Conditions', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Maybe
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:75)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:101)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:112)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:430)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:437)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$2(DeltaFileFormatWriter.scala:274)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+26/12/18 13:32:13 ERROR DeltaFileFormatWriter: Job job_202612181332122409334845980770134_0112 aborted.
+26/12/18 13:32:13 ERROR Executor: Exception in task 0.0 in stage 112.0 (TID 1143)
+org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/home/malak/chicago-food-lakehouse/data/delta/silver_demo.
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:447)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$2(DeltaFileFormatWriter.scala:274)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_results (results IN ('Pass', 'Fail', 'Pass with Conditions', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Maybe
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:75)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:101)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:112)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:430)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:437)
+	... 12 more
+26/12/18 13:32:13 ERROR TaskSetManager: Task 0 in stage 112.0 failed 1 times; aborting job
+26/12/18 13:32:13 ERROR DeltaFileFormatWriter: Aborting job 9faf83ee-dccd-4605-8f6f-8a3a76f3d2fd.
+org.apache.spark.SparkException: Job aborted due to stage failure: Task 0 in stage 112.0 failed 1 times, most recent failure: Lost task 0.0 in stage 112.0 (TID 1143) (192.168.27.130 executor driver): org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/home/malak/chicago-food-lakehouse/data/delta/silver_demo.
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:447)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$2(DeltaFileFormatWriter.scala:274)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_results (results IN ('Pass', 'Fail', 'Pass with Conditions', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Maybe
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:75)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:101)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:112)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:430)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:437)
+	... 12 more
+
+Driver stacktrace:
+	at org.apache.spark.scheduler.DAGScheduler.failJobAndIndependentStages(DAGScheduler.scala:2856)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2(DAGScheduler.scala:2792)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$abortStage$2$adapted(DAGScheduler.scala:2791)
+	at scala.collection.mutable.ResizableArray.foreach(ResizableArray.scala:62)
+	at scala.collection.mutable.ResizableArray.foreach$(ResizableArray.scala:55)
+	at scala.collection.mutable.ArrayBuffer.foreach(ArrayBuffer.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.abortStage(DAGScheduler.scala:2791)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGScheduler.$anonfun$handleTaskSetFailed$1$adapted(DAGScheduler.scala:1247)
+	at scala.Option.foreach(Option.scala:407)
+	at org.apache.spark.scheduler.DAGScheduler.handleTaskSetFailed(DAGScheduler.scala:1247)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.doOnReceive(DAGScheduler.scala:3060)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2994)
+	at org.apache.spark.scheduler.DAGSchedulerEventProcessLoop.onReceive(DAGScheduler.scala:2983)
+	at org.apache.spark.util.EventLoop$$anon$1.run(EventLoop.scala:49)
+	at org.apache.spark.scheduler.DAGScheduler.runJob(DAGScheduler.scala:989)
+	at org.apache.spark.SparkContext.runJob(SparkContext.scala:2393)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$1(DeltaFileFormatWriter.scala:263)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.writeAndCommit(DeltaFileFormatWriter.scala:295)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeWrite(DeltaFileFormatWriter.scala:234)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.write(DeltaFileFormatWriter.scala:214)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.$anonfun$writeFiles$1(TransactionalWrite.scala:440)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:398)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:371)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:147)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:246)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:242)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:147)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles(TransactionalWrite.scala:235)
+	at org.apache.spark.sql.delta.files.TransactionalWrite.writeFiles$(TransactionalWrite.scala:232)
+	at org.apache.spark.sql.delta.OptimisticTransaction.writeFiles(OptimisticTransaction.scala:147)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeFiles(WriteIntoDelta.scala:349)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.writeAndReturnCommitData(WriteIntoDelta.scala:312)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1(WriteIntoDelta.scala:106)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.$anonfun$run$1$adapted(WriteIntoDelta.scala:101)
+	at org.apache.spark.sql.delta.DeltaLog.withNewTransaction(DeltaLog.scala:227)
+	at org.apache.spark.sql.delta.commands.WriteIntoDelta.run(WriteIntoDelta.scala:101)
+	at org.apache.spark.sql.delta.sources.DeltaDataSource.createRelation(DeltaDataSource.scala:201)
+	at org.apache.spark.sql.execution.datasources.SaveIntoDataSourceCommand.run(SaveIntoDataSourceCommand.scala:48)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult$lzycompute(commands.scala:75)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.sideEffectResult(commands.scala:73)
+	at org.apache.spark.sql.execution.command.ExecutedCommandExec.executeCollect(commands.scala:84)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.$anonfun$applyOrElse$1(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$6(SQLExecution.scala:125)
+	at org.apache.spark.sql.execution.SQLExecution$.withSQLConfPropagated(SQLExecution.scala:201)
+	at org.apache.spark.sql.execution.SQLExecution$.$anonfun$withNewExecutionId$1(SQLExecution.scala:108)
+	at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+	at org.apache.spark.sql.execution.SQLExecution$.withNewExecutionId(SQLExecution.scala:66)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:107)
+	at org.apache.spark.sql.execution.QueryExecution$$anonfun$eagerlyExecuteCommands$1.applyOrElse(QueryExecution.scala:98)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.$anonfun$transformDownWithPruning$1(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.trees.CurrentOrigin$.withOrigin(origin.scala:76)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDownWithPruning(TreeNode.scala:461)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.org$apache$spark$sql$catalyst$plans$logical$AnalysisHelper$$super$transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning(AnalysisHelper.scala:267)
+	at org.apache.spark.sql.catalyst.plans.logical.AnalysisHelper.transformDownWithPruning$(AnalysisHelper.scala:263)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.plans.logical.LogicalPlan.transformDownWithPruning(LogicalPlan.scala:32)
+	at org.apache.spark.sql.catalyst.trees.TreeNode.transformDown(TreeNode.scala:437)
+	at org.apache.spark.sql.execution.QueryExecution.eagerlyExecuteCommands(QueryExecution.scala:98)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted$lzycompute(QueryExecution.scala:85)
+	at org.apache.spark.sql.execution.QueryExecution.commandExecuted(QueryExecution.scala:83)
+	at org.apache.spark.sql.execution.QueryExecution.assertCommandExecuted(QueryExecution.scala:142)
+	at org.apache.spark.sql.DataFrameWriter.runCommand(DataFrameWriter.scala:869)
+	at org.apache.spark.sql.DataFrameWriter.saveToV1Source(DataFrameWriter.scala:391)
+	at org.apache.spark.sql.DataFrameWriter.saveInternal(DataFrameWriter.scala:307)
+	at org.apache.spark.sql.DataFrameWriter.save(DataFrameWriter.scala:243)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at py4j.reflection.MethodInvoker.invoke(MethodInvoker.java:244)
+	at py4j.reflection.ReflectionEngine.invoke(ReflectionEngine.java:374)
+	at py4j.Gateway.invoke(Gateway.java:282)
+	at py4j.commands.AbstractCommand.invokeMethod(AbstractCommand.java:132)
+	at py4j.commands.CallCommand.execute(CallCommand.java:79)
+	at py4j.ClientServerConnection.waitForCommands(ClientServerConnection.java:182)
+	at py4j.ClientServerConnection.run(ClientServerConnection.java:106)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+Caused by: org.apache.spark.SparkException: [TASK_WRITE_FAILED] Task failed while writing rows to file:/home/malak/chicago-food-lakehouse/data/delta/silver_demo.
+	at org.apache.spark.sql.errors.QueryExecutionErrors$.taskFailedWhileWritingRowsError(QueryExecutionErrors.scala:775)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:447)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeWrite$2(DeltaFileFormatWriter.scala:274)
+	at org.apache.spark.scheduler.ResultTask.runTask(ResultTask.scala:93)
+	at org.apache.spark.TaskContext.runTaskWithListeners(TaskContext.scala:166)
+	at org.apache.spark.scheduler.Task.run(Task.scala:141)
+	at org.apache.spark.executor.Executor$TaskRunner.$anonfun$run$4(Executor.scala:620)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally(SparkErrorUtils.scala:64)
+	at org.apache.spark.util.SparkErrorUtils.tryWithSafeFinally$(SparkErrorUtils.scala:61)
+	at org.apache.spark.util.Utils$.tryWithSafeFinally(Utils.scala:94)
+	at org.apache.spark.executor.Executor$TaskRunner.run(Executor.scala:623)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	... 1 more
+Caused by: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_results (results IN ('Pass', 'Fail', 'Pass with Conditions', 'Out of Business', 'No Entry', 'Not Ready', 'Business Not Located')) violated by row with values:
+ - results : Maybe
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.getConstraintViolationWithValuesException(InvariantViolationException.scala:75)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:101)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException$.apply(InvariantViolationException.scala:112)
+	at org.apache.spark.sql.delta.schema.DeltaInvariantViolationException.apply(InvariantViolationException.scala)
+	at org.apache.spark.sql.catalyst.expressions.GeneratedClass$SpecificUnsafeProjection.apply(Unknown Source)
+	at org.apache.spark.sql.delta.constraints.DeltaInvariantCheckerExec.$anonfun$doExecute$3(DeltaInvariantCheckerExec.scala:89)
+	at scala.collection.Iterator$$anon$10.next(Iterator.scala:461)
+	at org.apache.spark.sql.execution.datasources.FileFormatDataWriter.writeWithIterator(FileFormatDataWriter.scala:92)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.$anonfun$executeTask$1(DeltaFileFormatWriter.scala:430)
+	at org.apache.spark.util.Utils$.tryWithSafeFinallyAndFailureCallbacks(Utils.scala:1397)
+	at org.apache.spark.sql.delta.files.DeltaFileFormatWriter$.executeTask(DeltaFileFormatWriter.scala:437)
+	... 12 more
+Invalid row REJECTED: Py4JJavaError
+An error occurred while calling o153.save.
+: org.apache.spark.sql.delta.schema.DeltaInvariantViolationException: [DELTA_VIOLATE_CONSTRAINT_WITH_VALUES] CHECK constraint valid_results (results IN ('Pass', 'Fail', 'Pass with Conditions', 'Out of Business', 'No E
+[Stage 115:========>                                               (8 + 4) / 50][Stage 115:=============>                                         (12 + 4) / 50][Stage 115:================>                                      (15 + 4) / 50][Stage 115:====================>                                  (19 + 4) / 50][Stage 115:=======================>                               (21 + 4) / 50][Stage 115:===========================>                           (25 + 4) / 50][Stage 115:=============================>                         (27 + 4) / 50][Stage 115:==================================>                    (31 + 4) / 50][Stage 115:======================================>                (35 + 4) / 50][Stage 115:==========================================>            (39 + 4) / 50][Stage 115:==================================================>    (46 + 4) / 50]                                                                                rows after rejected insert: 19308
+
+=== DELTA C: TIME TRAVEL AND HISTORY ===
+[Stage 126:========>                                               (8 + 4) / 50][Stage 126:================>                                      (15 + 4) / 50][Stage 126:====================>                                  (19 + 4) / 50][Stage 126:==========================>                            (24 + 4) / 50][Stage 126:=================================>                     (30 + 4) / 50][Stage 126:======================================>                (35 + 4) / 50][Stage 126:=======================================>               (36 + 4) / 50][Stage 126:==============================================>        (42 + 4) / 50][Stage 126:=====================================================> (49 + 1) / 50]                                                                                VERSION AS OF 0: 9925 rows
+[Stage 133:====>                                                   (4 + 4) / 50][Stage 133:=======>                                                (7 + 4) / 50][Stage 133:==========>                                             (9 + 4) / 50][Stage 133:==============>                                        (13 + 4) / 50][Stage 133:=================>                                     (16 + 4) / 50][Stage 133:==================>                                    (17 + 4) / 50][Stage 133:======================>                                (20 + 4) / 50][Stage 133:=========================>                             (23 + 4) / 50][Stage 133:===========================>                           (25 + 4) / 50][Stage 133:==============================>                        (28 + 4) / 50][Stage 133:===================================>                   (32 + 4) / 50][Stage 133:=======================================>               (36 + 4) / 50][Stage 133:============================================>          (40 + 4) / 50][Stage 133:==============================================>        (42 + 4) / 50][Stage 133:=================================================>     (45 + 4) / 50][Stage 133:====================================================>  (48 + 2) / 50]                                                                                VERSION AS OF 1: 19205 rows
+[Stage 140:=============>                                         (12 + 4) / 50][Stage 140:================>                                      (15 + 4) / 50][Stage 140:==================>                                    (17 + 4) / 50][Stage 140:===================>                                   (18 + 4) / 50][Stage 140:=======================>                               (21 + 4) / 50][Stage 140:===========================>                           (25 + 4) / 50][Stage 140:===============================>                       (29 + 4) / 50][Stage 140:===================================>                   (32 + 4) / 50][Stage 140:=====================================>                 (34 + 4) / 50][Stage 140:========================================>              (37 + 4) / 50][Stage 140:=============================================>         (41 + 4) / 50][Stage 140:=================================================>     (45 + 4) / 50]                                                                                VERSION AS OF 2: 19208 rows
+[Stage 147:=======>                                                (7 + 4) / 50][Stage 147:===========>                                           (10 + 4) / 50][Stage 147:=============>                                         (12 + 4) / 50][Stage 147:===============>                                       (14 + 6) / 50][Stage 147:==================>                                    (17 + 4) / 50][Stage 147:=======================>                               (21 + 4) / 50][Stage 147:===========================>                           (25 + 4) / 50][Stage 147:=================================>                     (30 + 4) / 50][Stage 147:===================================>                   (32 + 5) / 50][Stage 147:=====================================>                 (34 + 4) / 50][Stage 147:======================================>                (35 + 4) / 50][Stage 147:=======================================>               (36 + 4) / 50][Stage 147:========================================>              (37 + 4) / 50][Stage 147:==========================================>            (39 + 4) / 50][Stage 147:=============================================>         (41 + 4) / 50][Stage 147:===============================================>       (43 + 6) / 50][Stage 147:====================================================>  (48 + 2) / 50]                                                                                VERSION AS OF 3: 19308 rows
+[Stage 152:===================>                                   (18 + 4) / 50][Stage 152:=============================>                         (27 + 5) / 50][Stage 152:=========================================>             (38 + 4) / 50][Stage 152:===============================================>       (43 + 5) / 50][Stage 152:=================================================>     (45 + 5) / 50]                                                                                VERSION AS OF 4: 19308 rows
+[Stage 159:====================>                                  (19 + 4) / 50][Stage 159:============================>                          (26 + 4) / 50][Stage 159:===================================>                   (32 + 4) / 50][Stage 159:==========================================>            (39 + 4) / 50][Stage 159:=================================================>     (45 + 4) / 50]                                                                                TIMESTAMP AS OF 2026-12-18 11:30:48.990 -> 19205 rows
++-------+--------------+---------------------------------------------------------------------------+
+|version|     operation|                                                           operationMetrics|
++-------+--------------+---------------------------------------------------------------------------+
+|      4|ADD CONSTRAINT|                                                                         {}|
+|      3|         WRITE|             {numFiles -> 1, numOutputRows -> 100, numOutputBytes -> 51176}|
+|      2|         MERGE|{numTargetRowsCopied -> 2093, numTargetRowsDeleted -> 0, numTargetFilesA...|
+|      1|         WRITE|          {numFiles -> 4, numOutputRows -> 9280, numOutputBytes -> 3139710}|
+|      0|         WRITE|          {numFiles -> 4, numOutputRows -> 9925, numOutputBytes -> 3507943}|
++-------+--------------+---------------------------------------------------------------------------+
+

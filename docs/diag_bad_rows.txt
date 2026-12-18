@@ -1,0 +1,7 @@
+[Stage 0:>                                                          (0 + 1) / 1]                                                                                === DIAG: UNPARSED RECORDS ===
+Unparsed record count: 5
+'{'
+'  "error" : true,'
+'  "message" : "Internal error",'
+'  "status" : 500'
+'}'

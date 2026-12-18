@@ -1,0 +1,194 @@
+26/12/18 13:56:47 WARN Utils: Your hostname, malak-VMware-Virtual-Platform resolves to a loopback address: 127.0.1.1; using 192.168.27.130 instead (on interface ens33)
+26/12/18 13:56:47 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+:: loading settings :: url = jar:file:/home/malak/chicago-food-lakehouse/.venv/lib/python3.12/site-packages/pyspark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /home/malak/.ivy2/cache
+The jars for the packages stored in: /home/malak/.ivy2/jars
+io.delta#delta-spark_2.12 added as a dependency
+:: resolving dependencies :: org.apache.spark#spark-submit-parent-55160f1b-cddf-45de-a151-b79ddc655102;1.0
+	confs: [default]
+	found io.delta#delta-spark_2.12;3.2.1 in central
+	found io.delta#delta-storage;3.2.1 in central
+	found org.antlr#antlr4-runtime;4.9.3 in central
+:: resolution report :: resolve 678ms :: artifacts dl 21ms
+	:: modules in use:
+	io.delta#delta-spark_2.12;3.2.1 from central in [default]
+	io.delta#delta-storage;3.2.1 from central in [default]
+	org.antlr#antlr4-runtime;4.9.3 from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   3   |   0   |   0   |   0   ||   3   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: org.apache.spark#spark-submit-parent-55160f1b-cddf-45de-a151-b79ddc655102
+	confs: [default]
+	0 artifacts copied, 3 already retrieved (0kB/26ms)
+26/12/18 13:56:50 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+=== GOLD A: KPIS ===
+Total inspections: 320014 | scored: 274631 | failed: 61605
++-----------------------------------------------+-----+
+|kpi                                            |value|
++-----------------------------------------------+-----+
+|KPI1 Fail rate (% of scored inspections)       |22.43|
+|KPI2 Pass-with-conditions rate (% of scored)   |17.23|
+|KPI3 Avg violations per scored inspection      |3.75 |
+|KPI4 High-risk share (% of all inspections)    |74.51|
+|KPI5 Re-inspection share (% of all inspections)|19.28|
+|KPI6 Unscored inspection rate (% of all)       |14.18|
++-----------------------------------------------+-----+
+
+=== GOLD B: OUTCOMES BY TIME, RISK, FACILITY, LOCATION ===
+By year:
++---------------+-----------+------+-----+-------------+------------------+
+|inspection_year|inspections|scored|fails|fail_rate_pct|pass_cond_rate_pct|
++---------------+-----------+------+-----+-------------+------------------+
+|           2010|      18068| 17382| 4503|        25.91|               8.2|
+|           2011|      18747| 17584| 4355|        24.77|              8.62|
+|           2012|      18866| 16018| 3642|        22.74|              9.56|
+|           2013|      20947| 17068| 3349|        19.62|             10.28|
+|           2014|      21540| 18621| 3719|        19.97|              12.4|
+|           2015|      20911| 17892| 3607|        20.16|             12.06|
+|           2016|      22818| 19860| 4298|        21.64|             13.26|
+|           2017|      21587| 18499| 4121|        22.28|             11.56|
+|           2018|      17191| 14849| 3318|        22.34|             34.75|
+|           2019|      19052| 16121| 3612|        22.41|             49.26|
+|           2020|      15123| 12600| 2935|        23.29|             31.18|
+|           2021|      15868| 13139| 3035|         23.1|             24.24|
+|           2022|      16936| 14286| 3554|        24.88|             17.52|
+|           2023|      18261| 15413| 3835|        24.88|             15.27|
+|           2024|      19228| 15995| 3481|        21.76|             16.29|
+|           2025|      19205| 16060| 3391|        21.11|              14.2|
+|           2026|      15666| 13244| 2850|        21.52|             14.31|
++---------------+-----------+------+-----+-------------+------------------+
+
+By month of year (all years):
++-----+------+-----+-------------+
+|month|scored|fails|fail_rate_pct|
++-----+------+-----+-------------+
+|    1| 21688| 4853|        22.38|
+|    2| 20485| 4600|        22.46|
+|    3| 24595| 5408|        21.99|
+|    4| 24229| 5411|        22.33|
+|    5| 25419| 5548|        21.83|
+|    6| 24741| 5619|        22.71|
+|    7| 20858| 4852|        23.26|
+|    8| 24067| 5771|        23.98|
+|    9| 24237| 5680|        23.44|
+|   10| 24801| 5666|        22.85|
+|   11| 20933| 4482|        21.41|
+|   12| 18578| 3715|         20.0|
++-----+------+-----+-------------+
+
+By risk level:
++----------+-----------+------+-----+-------------+
+|risk_level|inspections|scored|fails|fail_rate_pct|
++----------+-----------+------+-----+-------------+
+|      High|     238449|208973|45649|        21.84|
+|       Low|      24755| 17812| 5170|        29.03|
+|    Medium|      56629| 47804|10759|        22.51|
+|   Unknown|        181|    42|   27|        64.29|
++----------+-----------+------+-----+-------------+
+
+Top 10 facility types by fail rate (min 1000 scored inspections):
++-------------------------------+------+-----+-------------+
+|facility_type                  |scored|fails|fail_rate_pct|
++-------------------------------+------+-----+-------------+
+|Liquor                         |1178  |433  |36.76        |
+|Mobile Food Preparer           |1201  |334  |27.81        |
+|Grocery Store                  |33043 |8625 |26.1         |
+|Long Term Care                 |2322  |574  |24.72        |
+|Bakery                         |3952  |972  |24.6         |
+|Daycare (2 - 6 Years)          |2847  |636  |22.34        |
+|School                         |19356 |4325 |22.34        |
+|Restaurant                     |186633|40504|21.7         |
+|Daycare Above And Under 2 Years|3899  |778  |19.95        |
+|Catering                       |1573  |293  |18.63        |
++-------------------------------+------+-----+-------------+
+
+Top 10 ZIP codes by fail rate (min 500 scored inspections):
++-----+------+-----+-------------+
+|  zip|scored|fails|fail_rate_pct|
++-----+------+-----+-------------+
+|60619|  5385| 1600|        29.71|
+|60628|  4909| 1392|        28.36|
+|60620|  5220| 1474|        28.24|
+|60651|  3828| 1079|        28.19|
+|60636|  3116|  869|        27.89|
+|60621|  2359|  652|        27.64|
+|60644|  3303|  897|        27.16|
+|60624|  2882|  780|        27.06|
+|60639|  7259| 1929|        26.57|
+|60623|  6392| 1687|        26.39|
++-----+------+-----+-------------+
+
+Average violations by outcome:
++--------------------+------+--------------+
+|results             |n     |avg_violations|
++--------------------+------+--------------+
+|Fail                |61605 |6.25          |
+|Pass with Conditions|47321 |5.25          |
+|Pass                |165705|2.39          |
++--------------------+------+--------------+
+
+=== GOLD C: COMMON VIOLATIONS AND FAILURE PATTERNS ===
+Scored inspections: failed=61605, not failed=213026
+Top 10 most frequent violations:
++--------------+-------------------------------------------------------+-----------+-------------+-------------+----+
+|violation_code|description                                            |occurrences|pct_of_failed|pct_of_passed|lift|
++--------------+-------------------------------------------------------+-----------+-------------+-------------+----+
+|55            |PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN      |86653      |27.68        |19.37        |1.43|
+|38            |VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PL|78053      |46.16        |21.19        |2.18|
+|34            |PLANT FOOD PROPERLY COOKED FOR HOT HOLDING             |71555      |30.92        |24.17        |1.28|
+|33            |PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEM|67456      |30.47        |22.45        |1.36|
+|35            |WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER COD|65765      |29.68        |21.78        |1.36|
+|32            |VARIANCE OBTAINED FOR SPECIALIZED PROCESSING METHODS   |55186      |23.92        |18.18        |1.32|
+|41            |WIPING CLOTHS: PROPERLY USED & STORED                  |40419      |21.23        |12.73        |1.67|
+|47            |FOOD & NON-FOOD CONTACT SURFACES CLEANABLE, PROPERLY DE|39904      |14.99        |10.13        |1.48|
+|36            |THERMOMETERS PROVIDED & ACCURATE                       |35854      |19.63        |10.92        |1.8 |
+|49            |NON-FOOD/FOOD CONTACT SURFACES CLEAN                   |31486      |15.74        |9.14         |1.72|
++--------------+-------------------------------------------------------+-----------+-------------+-------------+----+
+
+Top 10 violations in failed inspections (% of failed inspections containing it):
++--------------+-------------------------------------------------------+-----------+-------------+-------------+------+
+|violation_code|description                                            |occurrences|pct_of_failed|pct_of_passed|lift  |
++--------------+-------------------------------------------------------+-----------+-------------+-------------+------+
+|38            |VENTILATION: ROOMS AND EQUIPMENT VENTED AS REQUIRED: PL|78053      |46.16        |21.19        |2.18  |
+|34            |PLANT FOOD PROPERLY COOKED FOR HOT HOLDING             |71555      |30.92        |24.17        |1.28  |
+|33            |PROPER COOLING METHODS USED; ADEQUATE EQUIPMENT FOR TEM|67456      |30.47        |22.45        |1.36  |
+|35            |WALLS, CEILINGS, ATTACHED EQUIPMENT CONSTRUCTED PER COD|65765      |29.68        |21.78        |1.36  |
+|55            |PHYSICAL FACILITIES INSTALLED, MAINTAINED & CLEAN      |86653      |27.68        |19.37        |1.43  |
+|18            |PROPER COOKING TIME & TEMPERATURES                     |16867      |26.65        |0.2          |133.25|
+|32            |VARIANCE OBTAINED FOR SPECIALIZED PROCESSING METHODS   |55186      |23.92        |18.18        |1.32  |
+|41            |WIPING CLOTHS: PROPERLY USED & STORED                  |40419      |21.23        |12.73        |1.67  |
+|36            |THERMOMETERS PROVIDED & ACCURATE                       |35854      |19.63        |10.92        |1.8   |
+|10            |SEWAGE AND WASTE WATER DISPOSAL, NO BACK SIPHONAGE, CRO|29817      |18.63        |5.85         |3.18  |
++--------------+-------------------------------------------------------+-----------+-------------+-------------+------+
+
+Violations most associated with failure (lift = % of failed / % of passed, min 2000 occurrences):
++--------------+-------------------------------------------------------+-----------+-------------+-------------+------+
+|violation_code|description                                            |occurrences|pct_of_failed|pct_of_passed|lift  |
++--------------+-------------------------------------------------------+-----------+-------------+-------------+------+
+|18            |PROPER COOKING TIME & TEMPERATURES                     |16867      |26.65        |0.2          |133.25|
+|24            |TIME AS A PUBLIC HEALTH CONTROL; PROCEDURES & RECORDS  |3302       |4.93         |0.12         |41.08 |
+|19            |PROPER REHEATING PROCEDURES FOR HOT HOLDING            |4305       |6.36         |0.18         |35.33 |
+|29            |PREVIOUS MINOR VIOLATION(S) CORRECTED 7-42-090         |6913       |9.62         |0.45         |21.38 |
+|11            |FOOD OBTAINED FROM APPROVED SOURCE                     |3757       |4.77         |0.38         |12.55 |
+|60            |PREVIOUS CORE VIOLATION CORRECTED                      |6660       |8.21         |0.75         |10.95 |
+|9             |WATER SOURCE: SAFE, HOT & COLD UNDER CITY PRESSURE     |2309       |2.68         |0.31         |8.65  |
+|48            |WAREWASHING FACILITIES: INSTALLED, MAINTAINED & USED; T|9134       |9.22         |1.29         |7.15  |
+|12            |HAND WASHING FACILITIES: WITH SOAP AND SANITARY HAND DR|3057       |3.12         |0.53         |5.89  |
+|54            |GARBAGE & REFUSE PROPERLY DISPOSED; FACILITIES MAINTAIN|6356       |6.17         |1.1          |5.61  |
++--------------+-------------------------------------------------------+-----------+-------------+-------------+------+
+
+Charts saved: ['chart01_fail_rate_by_year.png', 'chart02_fail_rate_by_facility.png', 'chart03_top_violations_failed.png']
+=== GOLD D: GOLD TABLES ===
+gold_kpi_summary                     6 rows
+gold_outcomes_by_year               17 rows
+gold_outcomes_monthly              204 rows
+gold_outcomes_by_risk                4 rows
+gold_outcomes_by_facility          475 rows
+gold_outcomes_by_zip               141 rows
+gold_violation_patterns             65 rows
+GOLD_DONE
